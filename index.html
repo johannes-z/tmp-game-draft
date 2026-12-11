@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Build a human settlement on a frontier world, manage its economy, and chart freight routes between planets."
+    />
+    <link rel="icon" href="data:," />
+    <title>Orbital Frontier</title>
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root"></div>
+      <div id="loading">
+        <strong>ORBITAL FRONTIER</strong>
+        <span>Charting the Helios system…</span>
+      </div>
+      <div id="hud" hidden>
+        <section id="top-left" class="plate" aria-label="Treasury and population"></section>
+        <section id="top-center" aria-label="Planet resources"></section>
+        <section id="top-right" class="plate" aria-label="Date and simulation speed"></section>
+        <nav id="rail" aria-label="Management panels"></nav>
+        <aside id="drawer" class="window" hidden></aside>
+        <aside id="minimap-panel" class="plate" aria-label="Minimap"></aside>
+        <section id="build-bar" aria-label="Construction"></section>
+        <aside id="inspector" class="window" hidden></aside>
+        <div id="toasts" aria-live="polite"></div>
+        <div id="tooltip" role="tooltip" hidden></div>
+        <div id="menu" hidden></div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

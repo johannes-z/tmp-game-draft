@@ -37,7 +37,7 @@ The scenario has no mandatory victory or defeat condition. Player milestones—s
 
 ### Time
 
-Run the economic simulation on fixed ticks, independently of the render frame rate. Start with one tick per real-time second at 1x, with the interval controlled by the selected speed:
+The game is presented in real time (like Stellaris), but all calculations, coordinates and state changes happen on fixed simulation ticks, independently of the render frame rate. The renderer interpolates everything between the last two ticks (ship positions and headings, production and construction progress, animations). Start with 10 ticks per real-time second at 1x (10 ticks = one in-game day), with the interval controlled by the selected speed:
 
 - 0.5x
 - 1x
@@ -59,10 +59,10 @@ Keep the base tick duration configurable. A tick resolves ship arrivals and stop
 
 ## Planets, building, and production
 
-The space map is the equivalent of Anno's water: ships travel between planet space harbors. A planet has two views:
+The space map is the equivalent of Anno's water: ships travel between planet space harbors. There are no separate planet views: one continuous camera zooms (mouse wheel) from the space map into a planet until its surface fills the screen.
 
-- **Macro view:** a rendered spherical planet with lighting and atmosphere, plus its space harbor as the ship interaction point.
-- **Micro view:** a limited isometric play area with a building grid over continuous-looking terrain.
+- **From space:** a planet is a lit sphere with atmosphere and clouds, plus its space harbor as the ship interaction point.
+- **On the surface:** the face of the planet that looks at the camera is the colony: a limited isometric building grid in its centre over continuous-looking terrain (continents, seas, rivers, ranges), curving away towards the planet's limb.
 
 For the POC, use a hand-authored terrain layout. A buildable-tile mask should follow coastlines, rivers, mountains, and other obstacles while keeping the environment visually fluid. Terrain and resource placement can block or permit building.
 
@@ -90,8 +90,8 @@ Modules should offer better efficiency per investment at ordinary demand, while 
 - **Top right:** speed controls, pause, and menu.
 - **Bottom row:** building palette and selected-building controls.
 - **Bottom left:** minimap.
-- **Planet macro view:** select a planet or its harbor to inspect it and access ship interactions.
-- **Planet micro view:** place buildings on the isometric grid and manage local production and consumption.
+- **Space (zoomed out):** select a planet or its harbor to inspect it and access ship interactions.
+- **Planet surface (zoomed in):** place buildings on the isometric grid and manage local production and consumption.
 
 ## Implementation milestones
 
@@ -126,3 +126,6 @@ Modules should offer better efficiency per investment at ordinary demand, while 
 Keep tick duration, starting funds, recipes, tax bonuses, module costs, ship speed, and trade prices as tuning data. Check that modules are the more efficient choice at typical demand, but that duplicate facilities remain useful when more total production is needed. Use playtesting to adjust exact values.
 
 Keep the POC focused on settlement, production, taxation, and shipping. Defer combat, multiplayer, procedural planet generation, advanced NPC behavior, native desktop packaging, and a deep progression campaign. Persistent save/load can follow after the vertical slice is validated.
+
+## Art Style
+Retro-pixel style graphics, iso-metric view, like Anno 1503.
